@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{MediaScreen()}}}
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable fun MediaScreen(){
  val ctx=androidx.compose.ui.platform.LocalContext.current;val prefs=remember{ctx.getSharedPreferences("leafmedia",0)}
  var title by remember{mutableStateOf("")};var source by remember{mutableStateOf("")};var claim by remember{mutableStateOf("")};var notes by remember{mutableStateOf("")};var category by remember{mutableStateOf("Actualité")};var state by remember{mutableStateOf("À vérifier")};var msg by remember{mutableStateOf("")}
