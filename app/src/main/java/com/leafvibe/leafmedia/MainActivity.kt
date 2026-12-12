@@ -28,4 +28,3 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("Carnet de veille",style=MaterialTheme.typography.titleMedium);TextButton(onClick={records=emptyList();prefs.edit().remove("records").apply()}){Text("Effacer")}}
  LazyColumn(verticalArrangement=Arrangement.spacedBy(7.dp)){items(records){raw->val o=JSONObject(raw);ElevatedCard(Modifier.fillMaxWidth()){Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(3.dp)){Text(o.optString("title"),style=MaterialTheme.typography.titleMedium);Text(o.optString("category")+" • "+o.optString("state"));Text("Source : "+o.optString("source"));Text(o.optString("claim"));if(o.optString("notes").isNotBlank())Text("Notes : "+o.optString("notes"))}}}}
  }}}}
-}
