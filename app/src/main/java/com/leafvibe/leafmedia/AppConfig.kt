@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 object AppConfig {
     const val name = "LeafMédia"
-    const val version = "0.2.0"
+    const val version = "0.3.0"
     const val tagline = "Veille et vérification des médias"
     const val glyph = "📰"
     const val prefsName = "leafmedia"
@@ -32,16 +32,23 @@ object AppConfig {
         Color(0xFFFB7185), Color(0xFFF59E0B), Color(0xFFA78BFA))
     val categories = listOf("Actualité", "Science", "Culture", "Technologie", "Économie",
         "Politique", "Santé", "Environnement", "Sport", "Sources à suivre",
-        "Techniques de désinformation", "Grilles d'analyse", "Autre")
+        "Techniques de désinformation", "Grilles d'analyse", "Autre", "International", "Faits divers", "Réseaux sociaux", "Publicité & influence", "Éducation")
     val statuses = listOf("Confirmé", "À vérifier", "Contredit", "Opinion")
     const val territory = "Territoire : la veille et l'analyse des médias — affirmations à examiner, sources et leur fiabilité, recoupements, techniques de désinformation et grilles de lecture. Ce n'est ni la TV en direct (LeafTV), ni les podcasts (LeafPodcast), ni les photos (LeafPhoto), ni les GIF/mèmes : ici on vérifie ce que les médias racontent."
     const val limits = "Limite honnête : LeafMédia ne vérifie rien tout seul et ne lit pas les articles à ta place. Il t'aide à classer, recouper et garder les preuves ; le jugement final reste le tien. Le score de confiance est ton estimation, pas une vérité automatique."
+
+    val quickAdds = listOf(
+        Triple("Affirmation à vérifier", "Actualité", "Source"),
+        Triple("Source à évaluer", "Sources à suivre", "Type de média"),
+        Triple("Technique repérée", "Techniques de désinformation", "Exemple vu"),
+        Triple("Grille d'analyse", "Grilles d'analyse", "Question"),
+        Triple("Sujet à suivre", "Actualité", "Depuis quand"))
 
     fun categoryGlyph(category: String): String = when (category) {
         "Actualité" -> "🗞"; "Science" -> "🔬"; "Culture" -> "🎭"; "Technologie" -> "💻"
         "Économie" -> "📈"; "Politique" -> "🏛"; "Santé" -> "🩺"; "Environnement" -> "🌍"
         "Sport" -> "🏟"; "Sources à suivre" -> "📡"
-        "Techniques de désinformation" -> "🎭"; "Grilles d'analyse" -> "🧭"; else -> "📰"
+        "Techniques de désinformation" -> "🎭"; "Grilles d'analyse" -> "🧭"; "International" -> "🌐"; "Faits divers" -> "🚨"; "Réseaux sociaux" -> "📱"; "Publicité & influence" -> "📣"; "Éducation" -> "🎓"; else -> "📰"
     }
 
     private fun s(id: Long, title: String, cat: String, sub: String, desc: String,
@@ -87,5 +94,24 @@ object AppConfig {
         s(34, "Sujet suivi sur la durée", "Actualité", "Fil rouge", "Choisis un sujet et suis son traitement pendant un mois : comment le récit évolue-t-il ?", "suivi,durée", "À vérifier", true, 70.0),
         s(35, "Erreur corrigée par un média", "Grilles d'analyse", "Transparence", "Un média qui corrige publiquement ses erreurs est plus fiable qu'un média qui n'en reconnaît jamais.", "correction,confiance", "Confirmé", false, 88.0),
         s(36, "Mon biais préféré", "Grilles d'analyse", "Auto-analyse", "L'information que tu as envie de croire est celle qu'il faut vérifier le plus soigneusement.", "biais,soi-même", "Opinion", true, 95.0)
+    ,
+        s(101, "Effet de halo", "Techniques de désinformation", "Biais", "Une personne sympathique ou célèbre rend son affirmation plus crédible sans preuve supplémentaire.", "biais,célébrité", "Opinion", false, 40.0),
+        s(102, "Appel à l'émotion", "Techniques de désinformation", "Émotion", "Peur, colère ou indignation d'abord, faits ensuite : l'émotion forte est un signal de prudence.", "émotion,manipulation", "À vérifier", true, 35.0),
+        s(103, "Faux dilemme", "Techniques de désinformation", "Logique", "« Soit tu es avec nous, soit contre nous » : les options intermédiaires ont disparu du récit.", "logique,choix", "Opinion", false, 45.0),
+        s(104, "Sélection des exemples (cherry-picking)", "Techniques de désinformation", "Chiffres", "Ne montrer que les cas qui arrangent la thèse, taire tous les autres.", "chiffres,sélection", "À vérifier", true, 30.0),
+        s(105, "Astroturfing : faux mouvement citoyen", "Techniques de désinformation", "Réseaux", "Des comptes coordonnés simulent un élan populaire spontané qui n'existe pas.", "réseaux,faux comptes", "À vérifier", false, 25.0),
+        s(106, "Deepfake : indices à chercher", "Techniques de désinformation", "Vidéo", "Lèvres désynchronisées, mains bizarres, clignements rares, source introuvable : recouper avant tout partage.", "vidéo,ia", "À vérifier", true, 20.0),
+        s(107, "Grille : titre contre article", "Grilles d'analyse", "Lecture", "Le titre promet-il plus que l'article ne démontre ? Les nuances sont souvent dans le texte, pas dans le titre.", "titre,lecture", "Confirmé", true, 85.0),
+        s(108, "Grille : relatif ou absolu ?", "Grilles d'analyse", "Chiffres", "« +50 % » peut passer de 2 à 3 cas : toujours demander les nombres absolus et la période.", "chiffres,contexte", "Confirmé", true, 90.0),
+        s(109, "Grille : corrélation n'est pas cause", "Grilles d'analyse", "Logique", "Deux courbes qui montent ensemble ne prouvent pas que l'une cause l'autre.", "logique,cause", "Confirmé", false, 92.0),
+        s(110, "Grille : qui finance la source ?", "Grilles d'analyse", "Intérêts", "Publicité, abonnements, subventions, propriétaire : suivre l'argent éclaire les angles morts.", "financement,intérêts", "À vérifier", true, 65.0),
+        s(111, "Vérifier une image par recherche inversée", "Grilles d'analyse", "Image", "Retrouver la première publication d'une photo révèle souvent un autre lieu, une autre date, un autre événement.", "image,vérification", "Confirmé", true, 88.0),
+        s(112, "Source primaire contre commentaire", "Sources à suivre", "Hiérarchie", "Le document original, la donnée brute, le discours entier valent mieux que dix commentaires dessus.", "source,preuve", "Confirmé", false, 95.0),
+        s(113, "Influenceur qui vend un produit", "Publicité & influence", "Placement", "Placement rémunéré déguisé en avis spontané : chercher la mention « partenariat » et les liens affiliés.", "influence,publicité", "À vérifier", true, 30.0),
+        s(114, "Fait divers : la place du hasard", "Faits divers", "Proportion", "Un événement rare et spectaculaire ne dit rien de sa fréquence réelle dans la vie quotidienne.", "proportion,risque", "Opinion", false, 55.0),
+        s(115, "Dépêche étrangère traduite", "International", "Traduction", "Une traduction peut durcir ou adoucir des propos : comparer avec la version originale quand c'est possible.", "international,traduction", "À vérifier", false, 50.0),
+        s(116, "École : un classement de plus", "Éducation", "Classements", "Qui classe, avec quels critères, sur quelles données ? Un rang sans méthode ne vaut rien.", "éducation,classement", "À vérifier", false, 45.0),
+        s(117, "Réseaux sociaux : l'algorithme choisit pour toi", "Réseaux sociaux", "Fil", "Ce que tu vois est trié pour te retenir, pas pour t'informer : varier volontairement les sources.", "algorithme,fil", "Opinion", true, 60.0),
+        s(118, "Journal de bord des corrections", "Actualité", "Transparence", "Noter les erreurs reconnues par chaque média suivi : au bout d'un an, le portrait de fiabilité se dessine.", "corrections,suivi", "Confirmé", true, 80.0)
     )
 }
